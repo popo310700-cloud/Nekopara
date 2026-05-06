@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exploration - Nekopara Joki</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1a0b2e, #0f172a);
+    color: white;
+    margin: 0;
+
+    /* FADE */
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+body.show {
+    opacity: 1;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 20px;
+    background: rgba(0,0,0,0.5);
+}
+
+.navbar a {
+    color: #ff9edb;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+/* CONTAINER */
+.container {
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #ff9edb;
+}
+
+/* CARD */
+.card {
+    background: rgba(255,255,255,0.05);
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+/* REGION */
+.region {
+    color: #facc15;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* WA BUTTON */
+.wa {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px;
+    background: #25D366;
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+}
+
+/* LOADING */
+#loading {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a0b2e, #0f172a);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    flex-direction: column;
+}
+
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 6px solid #ff9edb;
+    border-top: 6px solid transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+    margin-top: 10px;
+    color: #ff9edb;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADING -->
+<div id="loading">
+    <div class="spinner"></div>
+    <div class="loading-text">Loading Exploration...</div>
+</div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div>🐱 Nekopara Joki</div>
+    <div>
+        <a href="index.html">Home</a>
+        <a href="exploration.html">Exploration</a>
+    </div>
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+
+<h1>🗺️ Exploration</h1>
+
+<div class="card">
+<div class="region">🌏 Huanglong — 330.000</div>
+Desorock Highland — 20.000<br>
+Port City of Guixu — 30.000<br>
+Dim Forest — 20.000<br>
+Wuming Bay — 20.000<br>
+Gorge of Spirit — 30.000<br>
+Jinzhou — 20.000<br>
+Central Plains — 35.000<br>
+Norfall Barrens — 30.000<br>
+Whining Aix Mire — 30.000<br>
+Tiger Maw — 20.000<br>
+Mt Firmament — 70.000<br>
+Black Shores — 80.000<br>
+
+<a class="wa" href="https://wa.me/6281234567890?text=Halo%20order%20Exploration%20Huanglong">Order Region</a>
+</div>
+
+<div class="card">
+<div class="region">🌏 Rinascita — 250k / 313k</div>
+Ragunna City — 3.000<br>
+Averardo Vault — 30.000<br>
+Penitent's End — 30.000<br>
+Hallowed Reach — 30.000<br>
+Whisperwind Haven — 30.000<br>
+Nimbus Sanctum — 30.000<br>
+Fagaceae Peninsula — 30.000<br>
+Thessaleo Fells — 30.000<br>
+Riccioli Islands — 20.000<br>
+Vault Underground — 10k + 15k<br>
+Avinoleum — 40.000<br>
+Beohr Waters — 35.000<br>
+
+<a class="wa" href="https://wa.me/6281234567890?text=Halo%20order%20Exploration%20Rinascita">Order Region</a>
+</div>
+
+<div class="card">
+<div class="region">🌏 Region Lainnya</div>
+Septimont — 235.000<br>
+Roya Frostland — 195.000<br>
+Frostland Surface — 150.000<br>
+Dimmr Plains — 125.000<br>
+
+<a class="wa" href="https://wa.me/6281234567890?text=Halo%20order%20Exploration">Order Region</a>
+</div>
+
+</div>
+
+<!-- SCRIPT -->
+<script>
+window.onload = function() {
+    document.body.classList.add("show");
+
+    setTimeout(() => {
+        document.getElementById("loading").style.display = "none";
+    }, 800);
+};
+
+document.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", function(e) {
+        if (this.href && !this.href.includes("#")) {
+            e.preventDefault();
+            document.body.classList.remove("show");
+
+            setTimeout(() => {
+                window.location = this.href;
+            }, 400);
+        }
+    });
+});
+</script>
+
+</body>
+</html>
